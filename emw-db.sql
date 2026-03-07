@@ -10,11 +10,7 @@ CREATE TABLE purchase_orders (
     id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     po_number       VARCHAR(50) NOT NULL UNIQUE,
     order_date      DATE NOT NULL,
-    company         VARCHAR(255) NOT NULL,
-    delivery_status ENUM('NOT STARTED','IN-PROGRESS','COMPLETED')
-                    NOT NULL DEFAULT 'NOT STARTED',
-    payment_status  ENUM('NO PAYMENTS','PARTIALLY PAID','FULLY PAID')
-                    NOT NULL DEFAULT 'NO PAYMENTS'
+    company         VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB;
 
 -- Purchase order line items (each PO has many products)
@@ -42,9 +38,7 @@ CREATE TABLE sales_invoices (
     invoice_number  VARCHAR(50) NOT NULL UNIQUE,
     invoice_date    DATE NOT NULL,
     purchase_order_id INT UNSIGNED NOT NULL,
-    company         VARCHAR(255) NOT NULL,
-    payment_status  ENUM('NO PAYMENTS','PARTIALLY PAID','FULLY PAID')
-                    NOT NULL DEFAULT 'NO PAYMENTS'
+    company         VARCHAR(255) NOT NULL
 ,
     CONSTRAINT fk_invoice_po
         FOREIGN KEY (purchase_order_id)
