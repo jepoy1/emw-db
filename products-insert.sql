@@ -1,0 +1,15 @@
+INSERT INTO products (name, description) VALUES
+    ('Stainless Hinge with Handle', ''),
+    ('Stainless Hinge without Handle', ''),
+    ('Dropside Lock Catcher Front (Dutro 302/422)', ''),
+    ('Stainless Seat Shoe Partition', ''),
+    ('Dropside Hinge Galvanized (FG8J) (4.5x100x145)', '(4.5x100x145)'),
+    ('Forged Lock T-Key', ''),
+    ('Windshield Center Post Plate', ''),
+    ('Stainless Forged Lock Cover with Oval Center', ''),
+    ('Baggage Forged Lock LH/RH', ''),
+    ('T Battery Key', ''),
+    ('Plate Crank Handle (1x2x85)', ''),
+    ('Tension Rod with NLW (16mm x 742) (Dutro WU422)', ''),
+    ('Barrel Bolt LBC', ''),
+    ('Gas Tank Cover - Medium', '');
