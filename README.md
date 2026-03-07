@@ -40,10 +40,29 @@ erDiagram
         decimal unit_price
     }
 
-    PRODUCTS ||--o{ PURCHASE_ORDER_ITEMS : "in P.O."
+    DELIVERY_RECEIPTS {
+        int delivery_receipt_id
+        date order_date
+        int purchase_order_id
+        varchar company
+    }
+
+    DELIVERY_RECEIPT_ITEMS {
+        int id
+        int delivery_receipt_id
+        int product_id
+        int quantity
+    }
+
+    PRODUCTS ||--o{ PURCHASE_ORDER_ITEMS      : "in P.O."
     PURCHASE_ORDERS ||--o{ PURCHASE_ORDER_ITEMS : "has items"
 
-    PRODUCTS ||--o{ SALES_INVOICE_ITEMS : "in invoice"
+    PRODUCTS ||--o{ SALES_INVOICE_ITEMS       : "in invoice"
     SALES_INVOICES ||--o{ SALES_INVOICE_ITEMS : "has items"
 
-    PURCHASE_ORDERS ||--o{ SALES_INVOICES : "can have"
+    PRODUCTS ||--o{ DELIVERY_RECEIPT_ITEMS    : "in receipt"
+    DELIVERY_RECEIPTS ||--o{ DELIVERY_RECEIPT_ITEMS : "has items"
+
+    PURCHASE_ORDERS ||--o{ SALES_INVOICES     : "can have"
+    PURCHASE_ORDERS ||--o{ DELIVERY_RECEIPTS  : "can have"
+```

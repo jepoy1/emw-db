@@ -41,7 +41,7 @@ CREATE TABLE sales_invoices (
     id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     invoice_number  VARCHAR(50) NOT NULL UNIQUE,
     invoice_date    DATE NOT NULL,
-    purchase_order_id INT UNSIGNED,
+    purchase_order_id INT UNSIGNED NOT NULL,
     company         VARCHAR(255) NOT NULL,
     payment_status  ENUM('NO PAYMENTS','PARTIALLY PAID','FULLY PAID')
                     NOT NULL DEFAULT 'NO PAYMENTS'
@@ -49,7 +49,7 @@ CREATE TABLE sales_invoices (
     CONSTRAINT fk_invoice_po
         FOREIGN KEY (purchase_order_id)
         REFERENCES purchase_orders(id)
-        ON DELETE SET NULL
+    ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 -- Sales invoice line items (each invoice has many products)
@@ -66,6 +66,37 @@ CREATE TABLE sales_invoice_items (
         ON DELETE CASCADE,
 
     CONSTRAINT fk_sii_product
+        FOREIGN KEY (product_id)
+        REFERENCES products(id)
+        ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- Delivery receipt headers
+CREATE TABLE delivery_receipts (
+    delivery_receipt_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    order_date          DATE NOT NULL,
+    purchase_order_id   INT UNSIGNED NOT NULL,
+    company             VARCHAR(255) NOT NULL
+,
+    CONSTRAINT fk_receipt_po
+        FOREIGN KEY (purchase_order_id)
+        REFERENCES purchase_orders(id)
+        ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- Delivery receipt line items (each receipt has many products)
+CREATE TABLE delivery_receipt_items (
+    id                  INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    delivery_receipt_id INT UNSIGNED NOT NULL,
+    product_id          INT UNSIGNED NOT NULL,
+    quantity            INT UNSIGNED NOT NULL,
+
+    CONSTRAINT fk_dri_receipt
+        FOREIGN KEY (delivery_receipt_id)
+        REFERENCES delivery_receipts(delivery_receipt_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_dri_product
         FOREIGN KEY (product_id)
         REFERENCES products(id)
         ON DELETE RESTRICT
