@@ -26,17 +26,16 @@ INSERT INTO purchase_orders (po_number, order_date, company) VALUES
 -- Assume product IDs start at 1 in the order inserted above.
 INSERT INTO purchase_order_items (purchase_order_id, product_id, quantity, unit_price) VALUES
   -- 7437
-  (1, 1, 5, 1999.99),
-  (1, 2, 10, 29.99),
-  (1, 3, 8, 89.99),
+  (1, 3, 920, 168.00),
+  (1, 4, 320, 208.34),
 
   -- 7272
-  (2, 4, 6, 349.99),
-  (2, 5, 6, 129.99),
-
+  (2, 3, 700, 290.00),
+  (2, 4, 440, 208.34),
+  
   -- 103922
-  (3, 1, 3, 1899.99),
-  (3, 4, 3, 329.99);
+  (3, 1, 30, 261.36),
+  (3, 2, 60, 235.30);
 
 -- SALES INVOICES
 INSERT INTO sales_invoices (invoice_number, invoice_date, purchase_order_id, company) VALUES
